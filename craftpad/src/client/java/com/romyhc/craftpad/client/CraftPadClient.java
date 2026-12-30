@@ -10,7 +10,7 @@ public final class CraftPadClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
-            if (!world.isClient || player.isSpectator()) return ActionResult.PASS;
+            if (!world.isClient() || player.isSpectator()) return ActionResult.PASS;
             var block = world.getBlockState(hit.getBlockPos()).getBlock();
             if (block instanceof TabletBlock tablet) {
                 MinecraftClient.getInstance().setScreen(new TabletScreen(tablet.getDisplayName(), tablet.getStyle()));
