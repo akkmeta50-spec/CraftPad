@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "craftpad",
+  "version": "${version}",
+  "name": "CraftPad",
+  "description": "Placeable digital devices with an interactive in-game tablet OS.",
+  "authors": ["ROMYHC"],
+  "icon": "assets/craftpad/icon.png",
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.romyhc.craftpad.CraftPad"],
+    "client": ["com.romyhc.craftpad.client.CraftPadClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
