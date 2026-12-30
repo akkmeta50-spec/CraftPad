@@ -1,0 +1,18 @@
+{
+  "textures": {
+    "screen": "craftpad:block/pro_screen",
+    "side": "craftpad:block/pro_side",
+    "bottom": "craftpad:block/device_bottom",
+    "particle": "craftpad:block/pro_screen"
+  },
+  "elements": [
+    {"from":[0.5,0,2],"to":[15.5,2,14],"faces":{
+      "north":{"texture":"#side","uv":[0,0,16,4]},"south":{"texture":"#side","uv":[0,0,16,4]},
+      "east":{"texture":"#side","uv":[0,0,16,4]},"west":{"texture":"#side","uv":[0,0,16,4]},
+      "up":{"texture":"#screen","uv":[0,0,16,16]},"down":{"texture":"#bottom"}
+    }},
+    {"from":[7,2,13.8],"to":[9,2.4,14],"faces":{
+      "north":{"texture":"#side"},"south":{"texture":"#side"},"east":{"texture":"#side"},"west":{"texture":"#side"},"up":{"texture":"#side"},"down":{"texture":"#side"}
+    }}
+  ]
+}
