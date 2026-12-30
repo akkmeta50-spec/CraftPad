@@ -1,0 +1,7 @@
+{
+  "type":"minecraft:crafting_shaped",
+  "category":"equipment",
+  "pattern":["III","GCG","IRI"],
+  "key":{"I":"minecraft:iron_ingot","G":"minecraft:glass_pane","C":"minecraft:copper_ingot","R":"minecraft:redstone"},
+  "result":{"id":"craftpad:desk_terminal","count":1}
+}
