@@ -1,0 +1,45 @@
+name: Build CraftPad
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Fabric 1.21.11 mod
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9'
+      - name: Compile remapped mod JAR
+        working-directory: craftpad
+        run: gradle --no-daemon clean build
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CraftPad-Minecraft-1.21.11
+          path: |
+            craftpad/build/libs/CraftPad-*.jar
+            !craftpad/build/libs/*-sources.jar
+          if-no-files-found: error
+          compression-level: 9
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: craftpad/build/libs/CraftPad-*.jar
